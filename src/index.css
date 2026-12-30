@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-studio-bg: #0E1113;
+  --color-studio-surface: #14181B;
+  --color-studio-elevated: #1A2024;
+  --color-studio-hover: #21282D;
+  --color-studio-border: #252D33;
+  --color-studio-border-strong: #323D45;
+  --color-studio-text: #E6EDF0;
+  --color-studio-muted: #93A2AC;
+  --color-studio-subtle: #66757F;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0E1113;
+    color: #E6EDF0;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Custom dark scrollbars for DAW feel */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0E1113;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2B343B;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B4750;
+  }
+
+  /* Clean studio range sliders */
+  input[type="range"].studio-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: #252D33;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].studio-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #10B981;
+    border: 2px solid #0E1113;
+    box-shadow: 0 0 0 1px #10B981;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  input[type="range"].studio-slider.slider-orange::-webkit-slider-thumb {
+    background: #F59E0B;
+    box-shadow: 0 0 0 1px #F59E0B;
+  }
+  input[type="range"].studio-slider.slider-cyan::-webkit-slider-thumb {
+    background: #22D3EE;
+    box-shadow: 0 0 0 1px #22D3EE;
+  }
+  input[type="range"].studio-slider:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  input[type="range"].studio-slider:disabled::-webkit-slider-thumb {
+    background: #66757F;
+    box-shadow: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

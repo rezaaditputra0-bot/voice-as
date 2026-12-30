@@ -1,0 +1,6 @@
+{
+  "name": "SAIN Voice Studio",
+  "description": "Studio produksi voice-over AI Bahasa Indonesia untuk serial animasi interaktif SAIN — The Lost Island.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
